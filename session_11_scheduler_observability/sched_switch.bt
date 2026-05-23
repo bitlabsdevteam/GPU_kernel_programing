@@ -1,0 +1,11 @@
+tracepoint:sched:sched_switch
+{
+  @switches[args->prev_comm, args->next_comm] = count();
+}
+
+interval:s:5
+{
+  print(@switches, 20);
+  clear(@switches);
+}
+
